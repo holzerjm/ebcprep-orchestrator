@@ -1,0 +1,89 @@
+# Copy to defaults.toml (or set EBCPREP_DEFAULTS_FILE to point elsewhere).
+# All sections are optional. A missing file = no defaults applied.
+#
+# Idempotency: invites and sources are only added if not already present, so
+# editing this file and re-running `ebcprep sync` is safe — existing notebooks
+# get the new entries on the next sync.
+#
+# IMPORTANT: each entry MUST start with its [[…]] header. Commenting out the
+# header turns the block's keys into top-level TOML keys, and duplicate top-level
+# keys (two `email = …` lines, two `url = …` lines, etc.) cause a parse error.
+
+
+# ---- always_collaborator ------------------------------------------------------
+# People invited to EVERY notebook the orchestrator manages, in addition to the
+# executive (unless EBCPREP_SKIP_EXEC_INVITE=true or --no-invite-execs is passed).
+# `role` is "editor" (default) or "viewer".
+
+# [[always_collaborator]]
+# email = "team-mailbox@example.com"
+# role  = "editor"
+
+# [[always_collaborator]]
+# email = "another-person@example.com"
+# role  = "viewer"
+
+
+# ---- default_source -----------------------------------------------------------
+# URLs added as sources to EVERY notebook on first sync. Use for shared context
+# documents (briefing standards, executive guides, etc.).
+# `title` overrides the source's display name; omit it to keep the doc's own title.
+
+# [[default_source]]
+# url   = "https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/edit"
+# title = "Briefing Guidelines"
+
+# [[default_source]]
+# url   = "https://docs.google.com/presentation/d/REPLACE_WITH_DECK_ID/edit"
+# title = "Customer & Partner Engagement Standards"
+
+
+# ---- [portal] section --------------------------------------------------------
+# Text shown in the static portal hero and footer. All fields optional; if you
+# omit a field the portal falls back to neutral defaults built into index.html.
+
+# [portal]
+# title_prefix    = "Executive"      # plain text before the highlighted word
+# title_highlight = "Prep"           # rendered in the brand accent color
+# title_suffix    = "Portal"         # plain text after
+# hero_badge      = "Executive Briefing Center"
+# hero_description = "Every executive gets a tailored NotebookLM stocked with their prep docs."
+# footer_classification = "Internal"
+# footer_org      = "Your organization"
+
+
+# ---- [[portal.resource]] entries --------------------------------------------
+# Link cards displayed in the portal's "Resources" row. Add as many as you need.
+# `icon` selects one of: stats | calendar | chat | mail | link | doc
+# `icon_bg` (CSS color) and `icon_fg` (CSS color) optionally override the
+# default brand accent — useful to color-code different resources.
+
+# [[portal.resource]]
+# icon        = "stats"
+# label       = "Meeting statistics"
+# sublabel    = "Latest counts and metrics"
+# url         = "https://example.com/stats"
+# display_url = "example.com/stats"
+
+# [[portal.resource]]
+# icon        = "calendar"
+# label       = "Room schedule"
+# sublabel    = "One tab per executive"
+# url         = "https://docs.google.com/spreadsheets/d/REPLACE_ME/"
+# display_url = "rooms spreadsheet"
+# icon_bg     = "rgba(0,102,204,0.08)"
+# icon_fg     = "#0066CC"
+
+# [[portal.resource]]
+# icon        = "chat"
+# label       = "Team chat channel"
+# sublabel    = "Questions, last-minute changes"
+# url         = "https://example.slack.com/archives/CHANNEL_ID"
+# display_url = "#your-channel"
+
+# [[portal.resource]]
+# icon        = "mail"
+# label       = "Email the team"
+# sublabel    = "Non-urgent requests"
+# url         = "mailto:team@example.com"
+# display_url = "team@example.com"

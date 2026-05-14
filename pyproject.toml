@@ -1,0 +1,35 @@
+[project]
+name = "ebcprep"
+version = "0.1.0"
+description = "Automate creation of NotebookLM notebooks for executive briefing prep, fed by a Google Sheet."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "click>=8.1",
+    "rich>=13.7",
+    "python-dotenv>=1.0",
+    "gspread>=6.0",
+    "google-auth>=2.28",
+    "notebooklm-mcp-cli>=0.6.5",
+]
+
+[project.optional-dependencies]
+portal = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "jinja2>=3.1",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+ebcprep = "ebcprep.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ebcprep"]
