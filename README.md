@@ -1,5 +1,12 @@
 # ebcprep
 
+[![License: MIT](https://img.shields.io/github/license/holzerjm/ebcprep-orchestrator?color=blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Built with: uv](https://img.shields.io/badge/built%20with-uv-261230?logo=astral&logoColor=white)](https://github.com/astral-sh/uv)
+[![NotebookLM](https://img.shields.io/badge/NotebookLM-API-4285F4?logo=google&logoColor=white)](https://notebooklm.google.com)
+[![Last commit](https://img.shields.io/github/last-commit/holzerjm/ebcprep-orchestrator)](https://github.com/holzerjm/ebcprep-orchestrator/commits/main)
+[![Issues](https://img.shields.io/github/issues/holzerjm/ebcprep-orchestrator)](https://github.com/holzerjm/ebcprep-orchestrator/issues)
+
 Automate creation and maintenance of per-executive NotebookLMs from a Google Sheet feeder.
 
 For each row in the feeder sheet, ebcprep:
